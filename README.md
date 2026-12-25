@@ -1,42 +1,55 @@
+<div align="center">
+
 # Route Visualizer
 
-Route Visualizer is a JavaFX desktop application that visualizes campus routes and schedules in a clear and structured way.  
-The project focuses on clean object-oriented design, interface-based architecture, and modular application structure.
+See a student's day on the campus map: where each class is,<br>how far the walk is, and whether the break is long enough.
 
-## Features
-- Visualization of campus routes and paths
-- Schedule-based route calculation
-- Clean and readable JavaFX user interface
-- Separation of responsibilities between logic, rendering, and data access
-- Easily extendable design through the use of interfaces
+<img src="https://github.com/ShahadAlmatrudi/RouteVisualizer/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests">
+<img src="https://img.shields.io/badge/Java-17%2B-3E4A2F" alt="Java 17 or newer">
+<img src="https://img.shields.io/badge/JavaFX-55633F" alt="JavaFX">
+<img src="https://img.shields.io/badge/Apache_POI-55633F" alt="Apache_POI">
 
-## Technologies Used
-- Java
-- JavaFX
-- Maven
-- Java Platform Module System (JPMS)
+</div>
 
-## Project Structure
-- `src/main/java` – Application source code
-- `src/main/resources` – UI resources
-- `module-info.java` – Java module configuration
-- `pom.xml` – Maven project configuration
+![A day with four classes drawn on the campus map](docs/route.png)
 
-## Design & Architecture
-This project was designed with a focus on clean object-oriented design and maintainable architecture.
+## What it does
 
-- Use of interfaces to decouple core logic from implementations
-- Polymorphism to support multiple implementations of route calculation and rendering
-- Clear separation between route calculation, rendering, and data repositories
-- Modular JavaFX architecture using JPMS for proper dependency management
+- Finds sections by course code, title or CRN, or takes a pasted list of CRNs
+- Draws each day's route in the order the classes start
+- Shows the walking distance, walking time and break between classes
+- Points out breaks that are shorter than the walk, and classes that overlap
+- Says when a building is not on the map, instead of leaving the class out
 
-The design emphasizes readability, extensibility, and separation of concerns rather than reliance on framework-specific patterns.
+## Find a course
 
-## How to Run
-1. Ensure Java (JDK 17 or compatible) is installed.
-2. Open the project in an IDE that supports JavaFX and Maven.
-3. Build the project using Maven.
-4. Run the main application class to start the program.
+Search by code, title or CRN, and pick the section you want.
 
-## Notes
-This project was developed for educational purposes as part of a university course.
+![Searching for a course](docs/search.png)
+
+## Run it
+
+You need Java 17 or newer.
+
+```bash
+./mvnw javafx:run
+```
+
+Run the tests with `./mvnw test`.
+
+## How it is built
+
+| Part | Job |
+| --- | --- |
+| `ExcelScheduleReader` | Reads the term schedule from a spreadsheet with Apache POI |
+| `ScheduleRepository` | Finds sections and searches them |
+| `BuildingLocator` | Knows building outlines, loaded from `buildings.csv` |
+| `RouteCalculator` | Puts classes in order and measures the walks between them |
+| `MapView`, `MainView` | Draw the map and the side panel |
+| `AppController` | Connects the parts |
+
+The repository, locator and calculator are interfaces, so each can be replaced or tested on its own.
+
+Distances are straight lines between building centres at 75 m a minute, so a real walk takes a little longer. The map covers the main academic buildings only.
+
+Made with Java, JavaFX, Apache POI, Maven and JUnit. It began as university coursework.
