@@ -1,7 +1,12 @@
 package com.code.campusroutevisualizer;
 
-import java.io.IOException; import java.util.List; import java.util.Set;
+import java.util.List;
 
+/** Finds sections in the university schedule. */
 public interface ScheduleRepository {
-    List<Course> findByCrnsAndDay(Set<String> crns, Day day) throws IOException;
+    /** Every weekly meeting of a section, or an empty list if there is no such CRN. */
+    List<Course> findByCrn(String crn);
+
+    /** One meeting per matching section. Matches a CRN, a course code or words in the title. */
+    List<Course> search(String text, int limit);
 }

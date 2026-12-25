@@ -1,8 +1,8 @@
 package com.code.campusroutevisualizer;
 
-import java.util.List; import java.util.Map;
+import java.util.Collection;
 
+/** Turns a student's classes into a route for one day. */
 public interface RouteCalculator {
-    List<Building> orderStops(List<Course> courses, Map<String, Building> buildingMap);
-    double totalDistance(List<Building> ordered);
+    DayPlan plan(Collection<Course> courses, Day day);
 }

@@ -1,32 +1,23 @@
 package com.code.campusroutevisualizer;
 
-import java.util.Objects;
+import java.util.List;
 
-public final class Building {
-    private final String code;
-    private final double x;
-    private final double y;
-
-    public Building(String code, double x, double y) {
-        this.code = Objects.requireNonNull(code, "code");
-        this.x = x;
-        this.y = y;
+/** A campus building: its number and the corners of its outline, in map units. */
+public record Building(String code, List<Point> outline) {
+    public record Point(double x, double y) {
+        public double distanceTo(Point other) { return Math.hypot(x - other.x, y - other.y); }
     }
 
-    public String code() { return code; }
-    public String name() { return code; }
-    public double x()    { return x; }
-    public double y()    { return y; }
-
-    @Override public String toString() { return code + " (" + x + ", " + y + ")"; }
-
-    // equality & hashCode by code ONLY (domain identity)
-    @Override public int hashCode() { return code.hashCode(); }
-
-    @Override public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || o.getClass() != Building.class) return false;
-        Building other = (Building) o;
-        return code.equals(other.code);
+    /** The centre of the outline's area, which is where the route starts and ends. */
+    public Point center() {
+        double area = 0, x = 0, y = 0;
+        for (int i = 0; i < outline.size(); i++) {
+            Point a = outline.get(i), b = outline.get((i + 1) % outline.size());
+            double cross = a.x() * b.y() - b.x() * a.y();
+            area += cross;
+            x += (a.x() + b.x()) * cross;
+            y += (a.y() + b.y()) * cross;
+        }
+        return new Point(x / (3 * area), y / (3 * area));
     }
 }
